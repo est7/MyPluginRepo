@@ -90,9 +90,6 @@
 	path = vendor/Trellis
 	url = git@github.com:mindfold-ai/Trellis.git
 	shallow = true
-[submodule "1st-cc-plugin"]
-	path = 1st-cc-plugin
-	url = git@github.com:est7/1st-cc-plugin.git
 [submodule "vendor/claude-code-cookbook"]
 	path = vendor/claude-code-cookbook
 	url = git@github.com:wasabeef/claude-code-cookbook.git
@@ -208,6 +205,3 @@
 	path = vendor/claude-code-riper-5
 	url = https://github.com/tony/claude-code-riper-5
 	shallow = true
-[submodule "loaf-cli"]
-	path = loaf-cli
-	url = git@github.com:est7/loaf.git

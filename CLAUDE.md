@@ -4,18 +4,18 @@
 
 ## 仓库用途
 
-这是一个用于 Claude Code 插件开发的**父级 monorepo**，包含两个顶层目录：
+这是一个用于第三方 Claude Code 插件/工作流参考的仓库：
 
-- `1st-cc-plugin/` — 主插件市场（git submodule），所有活跃开发均在此进行。
 - `vendor/` — 只读的第三方插件/工作流项目（git submodule），仅用于研究参考，禁止修改其内容。
+- 自研主插件市场已拆分为同级独立仓库 `~/projects/side/1st-cc-plugin/`（`loaf-cli` 同样位于 `~/projects/side/loaf-cli/`），活跃开发请在对应独立仓库中进行。
 
-## 在 `1st-cc-plugin/` 中工作
+## 在 `../1st-cc-plugin/` 中工作
 
-`1st-cc-plugin/` submodule 内有自己详细的 `CLAUDE.md`，修改前必须先阅读。要点如下：
+`../1st-cc-plugin/` 独立仓库内有自己详细的 `CLAUDE.md`，修改前必须先阅读。要点如下：
 
 - **插件校验：** 提交前运行：
   ```bash
-  python3 1st-cc-plugin/meta/plugin-optimizer/scripts/validate-plugin.py <plugin-path>
+  python3 ../1st-cc-plugin/meta/plugin-optimizer/scripts/validate-plugin.py <plugin-path>
   ```
   退出码：0 = 通过，1 = MUST 级违规，2 = token 预算超限。
 
@@ -139,13 +139,13 @@ git submodule update --remote vendor/<name>
 ### 3. 校验
 
 ```bash
-python3 1st-cc-plugin/meta/plugin-optimizer/scripts/validate-plugin.py 1st-cc-plugin/<group>/<plugin-name>
+python3 ../1st-cc-plugin/meta/plugin-optimizer/scripts/validate-plugin.py ../1st-cc-plugin/<group>/<plugin-name>
 ```
 
 ### 4. 更新文档
 
 - 更新插件自身的 `README.md`（若为新插件则创建）。
-- 若插件列表或市场描述有变动，更新 `1st-cc-plugin/README.md`。
+- 若插件列表或市场描述有变动，更新 `../1st-cc-plugin/README.md`。
 
 ### 5. 升级版本并提交
 
